@@ -1,0 +1,22 @@
+.filter-bar { display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+.filter-bar .form-control:first-child { flex: 1; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.room-choice { display: flex; gap: .75rem; align-items: center; padding: .8rem; border: 1px solid #e4e7ec; border-radius: 6px; margin-top: .6rem; cursor: pointer; }
+.room-choice:hover { border-color: #c89b3c; background: #fffaf0; }
+.room-choice span { display: grid; gap: .2rem; }
+.room-choice small, .data-table small { color: #667085; }
+.booking-total { display: flex; justify-content: space-between; border-top: 1px solid #e4e7ec; margin-top: 1rem; padding-top: 1rem; }
+.status-log { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; border-left: 2px solid #c89b3c; padding: .65rem 0 .65rem 1rem; margin-top: .7rem; }
+.status-log span, .status-log small { color: #667085; }
+.status-log small { grid-column: 1 / -1; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar-head { background: #f8f9fb; border-bottom: 1px solid #e4e7ec; }
+.calendar-head strong { padding: .8rem; color: #667085; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+.calendar-day { min-height: 130px; border-right: 1px solid #e4e7ec; border-bottom: 1px solid #e4e7ec; padding: .55rem; }
+.calendar-day.is-muted { background: #fafafa; color: #98a2b3; }
+.day-number { display: block; font-weight: 600; margin-bottom: .4rem; }
+.calendar-booking { display: block; background: #e8f5ed; color: #176b3a; border-left: 3px solid #2e9b5f; padding: .3rem .4rem; margin-bottom: .3rem; font-size: .7rem; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.calendar-booking.status-checked_in { background: #fff4d6; color: #795b00; border-left-color: #c89b3c; }
+.calendar-booking small { display: block; overflow: hidden; text-overflow: ellipsis; }
+.pagination-wrap { padding: 1rem; }
+@media (max-width: 720px) { .filter-bar, .form-grid { display: grid; grid-template-columns: 1fr; } .calendar-day { min-height: 90px; padding: .35rem; } .calendar-booking { font-size: .62rem; } .calendar-booking small { display: none; } }

@@ -1,0 +1,174 @@
+@use 'variables' as *;
+
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+// ---------- Sidebar ("key rack") ----------
+.admin-sidebar {
+    width: $sidebar-width;
+    flex-shrink: 0;
+    background: $ink;
+    color: $text-inverse;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.admin-sidebar__brand {
+    padding: 22px 24px;
+    border-bottom: 1px solid $ink-line;
+    font-family: $font-display;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    span.mark {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: $brass;
+        display: inline-block;
+    }
+}
+
+.admin-sidebar__section {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba($text-inverse, 0.45);
+    padding: 18px 24px 6px;
+}
+
+.admin-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px;
+}
+
+.admin-nav__item {
+    margin-bottom: 2px;
+}
+
+.admin-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: $radius-sm;
+    color: rgba($text-inverse, 0.85);
+    font-size: 0.92rem;
+    border-left: 3px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+        background: $ink-soft;
+    }
+
+    &.is-active {
+        background: $ink-soft;
+        border-left-color: $brass;
+        color: $text-inverse;
+        font-weight: 600;
+    }
+
+    .icon {
+        width: 18px;
+        text-align: center;
+        opacity: 0.85;
+    }
+}
+
+// ---------- Topbar ----------
+.admin-topbar {
+    height: $topbar-height;
+    background: $card;
+    border-bottom: 1px solid $line;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.admin-topbar__search {
+    flex: 1;
+    max-width: 360px;
+
+    input {
+        width: 100%;
+        border: 1px solid $line;
+        border-radius: $radius-sm;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        background: $paper;
+
+        &:focus { border-color: $brass; outline: none; }
+    }
+}
+
+.admin-topbar__user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+
+    .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: $brass-soft;
+        color: $ink;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: $font-display;
+        font-weight: 600;
+    }
+
+    .role-tag {
+        font-size: 0.72rem;
+        color: $text-muted;
+        text-transform: capitalize;
+    }
+}
+
+// ---------- Main content ----------
+.admin-main {
+    margin-left: $sidebar-width;
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-content {
+    padding: 28px;
+    max-width: 1200px;
+}
+
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+
+    p {
+        color: $text-muted;
+        margin: 4px 0 0;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-sidebar { transform: translateX(-100%); transition: transform 0.2s ease; }
+    .admin-sidebar.is-open { transform: translateX(0); }
+    .admin-main { margin-left: 0; }
+}

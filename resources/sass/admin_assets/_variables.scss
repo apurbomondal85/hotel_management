@@ -1,0 +1,40 @@
+// =============================================================
+// Admin Panel Design Tokens — "Reception Ledger" theme
+// Inspired by hotel key-plaques, reception desks & guest ledgers.
+// Avoids stock AI-dashboard looks (cream+terracotta / near-black+neon).
+// =============================================================
+
+// Colors
+$ink:          #14243B; // sidebar background - deep navy ink
+$ink-soft:     #1E3454; // sidebar hover/active bg
+$ink-line:     #2C4568; // subtle divider on dark surfaces
+
+$brass:        #C89B3C; // signature accent - brass key-tag gold
+$brass-soft:   #E7D5A6; // light brass tint (badges, highlights)
+
+$paper:        #EEF1EE; // app background - pale sage-linen (not cream)
+$card:         #FFFFFF; // card / panel background
+$line:         #E2E5DF; // hairline border on light surfaces
+
+$text:         #1B2430; // primary text
+$text-muted:   #667085; // secondary text
+$text-inverse: #F4F2EA; // text on dark sidebar
+
+$success:      #2F6F4F; // confirmed / active - hunter green
+$success-bg:   #E7F0EA;
+$danger:       #B3413B; // cancel / error - muted brick
+$danger-bg:    #F6E7E5;
+$warning:      #B8791E; // pending - amber
+$warning-bg:   #F5EBD9;
+
+// Typography
+$font-display: "Fraunces", Georgia, serif;              // headings - hospitality serif
+$font-body:    "Inter", -apple-system, Segoe UI, sans-serif; // UI/body - legible workhorse
+$font-mono:    "IBM Plex Mono", "SFMono-Regular", monospace;  // room no., prices, dates - ledger feel
+
+// Layout
+$sidebar-width: 260px;
+$topbar-height: 68px;
+$radius-sm: 6px;
+$radius-md: 10px;
+$shadow-card: 0 1px 2px rgba(20, 36, 59, 0.04), 0 4px 12px rgba(20, 36, 59, 0.05);

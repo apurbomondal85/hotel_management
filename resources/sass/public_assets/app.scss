@@ -1,0 +1,54 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: $font-body;
+    color: $text;
+    background: $bg;
+}
+
+a { color: inherit; }
+
+.font-display { font-family: $font-display; }
+.text-accent { color: $accent; }
+.bg-ink { background: $primary; }
+
+.site-nav {
+    background: rgba(20, 36, 59, .94);
+    backdrop-filter: blur(14px);
+    transition: background .25s ease, box-shadow .25s ease;
+}
+
+.site-nav.scrolled { box-shadow: 0 8px 28px rgba(20, 36, 59, .14); }
+.brand-mark { letter-spacing: .12em; }
+.hero { min-height: min(760px, 90vh); background: linear-gradient(90deg, rgba(10, 22, 37, .84) 0%, rgba(10, 22, 37, .42) 55%, rgba(10, 22, 37, .1) 100%), url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=2200&q=85') center/cover; }
+.hero-content { padding-top: 9rem; padding-bottom: 13rem; }
+.eyebrow { letter-spacing: .22em; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+.hero h1 { max-width: 720px; font-size: clamp(3.2rem, 7vw, 6.8rem); line-height: .96; }
+.booking-bar { margin-top: -4rem; position: relative; z-index: 2; box-shadow: 0 18px 50px rgba(20, 36, 59, .13); }
+.booking-bar .form-control, .booking-bar .form-select { border: 0; border-radius: 0; min-height: 54px; }
+.booking-bar .form-label { color: $text-muted; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.btn-accent { background: $accent; border-color: $accent; color: #fff; }
+.btn-accent:hover { background: color.adjust($accent, $lightness: -9%); border-color: color.adjust($accent, $lightness: -9%); color: #fff; }
+.section-space { padding: 7rem 0; }
+.page-intro { padding-top: 11rem; }
+.room-card { border: 0; overflow: hidden; background: #fff; box-shadow: 0 12px 36px rgba(20, 36, 59, .08); }
+.room-card img { aspect-ratio: 1.35; object-fit: cover; transition: transform .55s ease; }
+.room-card:hover img { transform: scale(1.04); }
+.room-card .card-body { padding: 1.5rem; }
+.stat-line { border-left: 1px solid rgba(255,255,255,.22); }
+.experience-image { min-height: 500px; background: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=85') center/cover; }
+.quote-mark { font-family: $font-display; font-size: 5rem; line-height: .5; color: $accent; }
+.footer-link { color: rgba(255,255,255,.65); text-decoration: none; }
+.footer-link:hover { color: #fff; }
+
+@media (max-width: 767.98px) {
+    .hero-content { padding-top: 7rem; padding-bottom: 9rem; }
+    .booking-bar { margin-top: -2rem; }
+    .section-space { padding: 4.5rem 0; }
+    .page-intro { padding-top: 8rem; }
+    .experience-image { min-height: 320px; }
+}
